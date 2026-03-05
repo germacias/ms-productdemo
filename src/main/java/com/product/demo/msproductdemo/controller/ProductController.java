@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class ProductController {
 
-    ProductoRepository repository;
+    private final ProductoRepository repository;
 
     @GetMapping
     public List<Product> listar() {
