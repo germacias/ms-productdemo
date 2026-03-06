@@ -1,7 +1,7 @@
 package com.product.demo.msproductdemo.controller;
 
 import com.product.demo.msproductdemo.entities.Product;
-import com.product.demo.msproductdemo.repository.ProductoRepository;
+import com.product.demo.msproductdemo.service.ProductService;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,31 +18,26 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class ProductController {
 
-    private final ProductoRepository repository;
+    private final ProductService productService;
 
     @GetMapping
     public List<Product> listar() {
-        return repository.findAll();
+        return productService.listarTodos();
     }
 
     @PostMapping
     public Product crear(@RequestBody Product product) {
-        return repository.save(product);
+        return productService.crear(product);
     }
 
     @PutMapping("/{id}")
     public Product actualizar(@PathVariable Long id, @RequestBody Product nuevo) {
-        return repository.findById(id)
-                .map(p -> {
-                    p.setNombre(nuevo.getNombre());
-                    p.setPrecio(nuevo.getPrecio());
-                    return repository.save(p);
-                }).orElseGet(() -> repository.save(nuevo));
+        return productService.actualizar(id, nuevo);
     }
 
     @DeleteMapping("/{id}")
     public void borrar(@PathVariable Long id) {
-        repository.deleteById(id);
+        productService.eliminar(id);
     }
 
 }
